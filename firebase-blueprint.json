@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public DJ learner profile, progression XP, rank, streak, and completed lesson/challenge IDs (strictly free of PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Public DJ handle shown on leaderboard and social feed."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Optional avatar URL."
+        },
+        "xp": {
+          "type": "number",
+          "description": "Total accumulated experience points."
+        },
+        "level": {
+          "type": "number",
+          "description": "Derived progression level (1-50)."
+        },
+        "rankTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "description": "Current DJ rank title."
+        },
+        "completedLessons": {
+          "type": "array",
+          "description": "Bounded list of completed academy lesson IDs (max 30)."
+        },
+        "completedChallenges": {
+          "type": "array",
+          "description": "Bounded list of completed daily challenge keys (max 100)."
+        },
+        "streakCount": {
+          "type": "number",
+          "description": "Current daily challenge streak."
+        },
+        "lastChallengeDate": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "ISO date YYYY-MM-DD of last completed daily challenge."
+        },
+        "remixCount": {
+          "type": "number",
+          "description": "Total published remixes count."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "xp",
+        "level",
+        "rankTitle",
+        "completedLessons",
+        "completedChallenges",
+        "streakCount",
+        "remixCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Remix": {
+      "title": "Remix",
+      "description": "Recorded 2-deck DJ performance timeline published to the community feed.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "authorPhotoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "genre": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "deckATrackId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "deckATrackTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "deckABpm": {
+          "type": "number"
+        },
+        "deckBTrackId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "deckBTrackTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "deckBBpm": {
+          "type": "number"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "keyframes": {
+          "type": "array",
+          "description": "Bounded array of mixer/deck automation keyframes (max 400)."
+        },
+        "likesCount": {
+          "type": "number"
+        },
+        "commentsCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "title",
+        "genre",
+        "notes",
+        "deckATrackId",
+        "deckATrackTitle",
+        "deckABpm",
+        "deckBTrackId",
+        "deckBTrackTitle",
+        "deckBBpm",
+        "durationSec",
+        "keyframes",
+        "likesCount",
+        "commentsCount",
+        "createdAt"
+      ]
+    },
+    "RemixLike": {
+      "title": "RemixLike",
+      "description": "Atomic like marker for a community remix.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "remixId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "remixId", "createdAt"]
+    },
+    "RemixComment": {
+      "title": "RemixComment",
+      "description": "Community feedback comment on a remix.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "authorPhotoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["authorId", "authorName", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Public DJ learner progression profiles and leaderboard standings."
+    },
+    "/remixes/{remixId}": {
+      "schema": "Remix",
+      "description": "Community-published 2-deck remixes with replayable automation keyframes."
+    },
+    "/remixes/{remixId}/likes/{userId}": {
+      "schema": "RemixLike",
+      "description": "Subcollection tracking per-user likes on a remix."
+    },
+    "/remixes/{remixId}/comments/{commentId}": {
+      "schema": "RemixComment",
+      "description": "Subcollection storing community comments on a remix."
+    }
+  }
+}

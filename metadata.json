@@ -1,0 +1,6 @@
+{
+  "name": "DeckCraft",
+  "description": "Real-hardware 2-deck DJ academy with interactive beatmatching tutorials, copyright-free & user-uploaded crate, daily challenges, social remixes, and global leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
